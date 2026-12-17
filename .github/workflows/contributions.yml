@@ -13,9 +13,13 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      # Needs a personal token (secret CONTRIB_TOKEN, read:user) so private
+      # contributions are counted; the built-in token sees public ones only.
       - name: Draw the contribution graph
+        if: ${{ env.CONTRIB_TOKEN != '' }}
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CONTRIB_TOKEN: ${{ secrets.CONTRIB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.CONTRIB_TOKEN }}
         run: python3 scripts/contrib_graph.py "${{ github.repository_owner }}" assets/contributions.svg
       - name: Commit if it changed
         run: |
