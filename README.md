@@ -20,7 +20,7 @@ I'm **Aakash Kummar I**, an **AI Automation Engineer at [Sirah Digital](https://
 
 I help businesses **automate and scale**: **RAG** systems and **chatbots** that answer from a company's own data, **custom SaaS** products, **n8n** automations, and **CRMs** that handle sales, quotations, GST invoicing, inventory and service. Recent CRM work includes **Fortune Innovatives** and **Sanfort International School**.
 
-I like shipping all the way to production, from the database design to the server it runs on.
+
 
 <img src="./assets/quote.svg" width="100%" alt="If a process repeats, it deserves a script." />
 
