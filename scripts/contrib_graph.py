@@ -1,7 +1,7 @@
 """Draw the GitHub contribution graph as SVGs (GitHub's own dark-mode greens).
 
-Writes two files: <out.svg> for desktop and tablet (the full year) and
-<out>-m.svg for phones (recent months, bigger cells).
+Writes <out.svg> for desktop and tablet (the full year), <out>-m.svg for phones
+(recent months, bigger cells), and a -light.svg copy of each for light mode.
 
 Usage: GITHUB_TOKEN=... python scripts/contrib_graph.py <login> <out.svg>
 Standard library only.
@@ -9,6 +9,7 @@ Standard library only.
 import datetime as dt
 import json
 import os
+import re
 import sys
 import urllib.request
 
@@ -97,9 +98,20 @@ def phone():
     return "\n".join(o)
 
 
+# Light mode: GitHub's own light-theme greens and greys.
+LIGHT = {"#151B23": "#EFF2F5", "#033A16": "#ACEEBB", "#196C2E": "#4AC26B", "#2EA043": "#2DA44E",
+         "#56D364": "#116329", BG: "#FFFFFF", BORDER: "#D1D9E0", TEXT: "#1F2328", MUTED: "#59636E"}
+
+
+def light(svg):
+    return re.sub("|".join(re.escape(k) for k in LIGHT), lambda m: LIGHT[m.group(0)], svg)
+
+
 os.makedirs(os.path.dirname(OUT) or ".", exist_ok=True)
-out_m = OUT[:-4] + "-m.svg"
-for path, svg in ((OUT, desktop()), (out_m, phone())):
+base = OUT[:-4]
+d, m = desktop(), phone()
+outputs = {OUT: d, base + "-m.svg": m, base + "-light.svg": light(d), base + "-m-light.svg": light(m)}
+for path, svg in outputs.items():
     with open(path, "w", encoding="utf-8") as f:
         f.write(svg)
-print(f"wrote {OUT} and {out_m}: {cal['totalContributions']} contributions, {len(cal['weeks'])} weeks")
+print(f"wrote {', '.join(outputs)}: {cal['totalContributions']} contributions, {len(cal['weeks'])} weeks")
