@@ -2,7 +2,7 @@
 
 <picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/aakashkummar-workspace/aakashkummar-workspace/main/assets/banner-m.svg" /><img src="./assets/banner.svg" width="100%" alt="Aakash Kummar I — AI Automation Engineer, 1+ years of experience, building customized AI software" /></picture>
 
-<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/aakashkummar-workspace/aakashkummar-workspace/main/assets/contributions-m.svg" /><img src="./assets/contributions.svg" width="100%" alt="GitHub contribution graph for the last year" /></picture>
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/aakashkummar-workspace/aakashkummar-workspace/main/assets/contributions-m.svg?v=2" /><img src="./assets/contributions.svg?v=2" width="100%" alt="GitHub contribution graph for the last year" /></picture>
 
 <picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/aakashkummar-workspace/aakashkummar-workspace/main/assets/info-m.svg" /><img src="./assets/info.svg" width="100%" alt="Role: AI Automation Engineer · Experience: 1+ years · Focus: RAG, chatbots, SaaS, n8n, CRM · Mission: help businesses automate and scale" /></picture>
 
