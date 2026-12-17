@@ -2,6 +2,8 @@
 
 <img src="./assets/banner.svg" width="100%" alt="Aakash Kummar I — AI Automation Engineer, 1+ years of experience" />
 
+<img src="./assets/contributions.svg" width="100%" alt="GitHub contribution graph for the last year" />
+
 <img src="./assets/info.svg" width="100%" alt="Role: AI Automation Engineer · Experience: 1+ years · Focus: RAG, chatbots, SaaS, n8n, CRM · Mission: help businesses automate and scale" />
 
 <a href="https://sirahdigital.in"><img src="./assets/btn-company.svg" height="40" alt="Sirah Digital" /></a> <a href="https://www.linkedin.com/in/aakash-kummar-i-72a97431b"><img src="./assets/btn-linkedin.svg" height="40" alt="LinkedIn" /></a> <a href="https://github.com/aakashkummar-workspace?tab=repositories"><img src="./assets/btn-github.svg" height="40" alt="GitHub repositories" /></a> <a href="mailto:aakashkummar1258@gmail.com"><img src="./assets/btn-email.svg" height="40" alt="Email" /></a>
