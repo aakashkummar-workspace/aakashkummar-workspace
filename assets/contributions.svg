@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="916" height="214" viewBox="0 0 916 214">
-<rect x="0.5" y="0.5" width="915" height="213" rx="12" fill="#0B1120" stroke="#3D444D"/>
-<text x="22" y="30" fill="#EEF2FF" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="600">2,514 contributions in the last year</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1034" height="214" viewBox="0 0 1034 214">
+<rect x="0.5" y="0.5" width="1033" height="213" rx="12" fill="#0B1120" stroke="#3D444D"/>
+<text x="22" y="30" fill="#EEF2FF" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="600">2,516 contributions in the last year</text>
 <text x="46" y="54" fill="#EEF2FF" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11">Dec</text>
 <rect x="46" y="62" width="13" height="13" rx="3" fill="#151B23"><title>0 contributions on 14 Dec 2025</title></rect>
 <rect x="46" y="78" width="13" height="13" rx="3" fill="#151B23"><title>0 contributions on 15 Dec 2025</title></rect>
@@ -382,7 +382,7 @@
 <rect x="878" y="78" width="13" height="13" rx="3" fill="#033A16"><title>14 contributions on 14 Dec 2026</title></rect>
 <rect x="878" y="94" width="13" height="13" rx="3" fill="#196C2E"><title>29 contributions on 15 Dec 2026</title></rect>
 <rect x="878" y="110" width="13" height="13" rx="3" fill="#033A16"><title>10 contributions on 16 Dec 2026</title></rect>
-<rect x="878" y="126" width="13" height="13" rx="3" fill="#033A16"><title>10 contributions on 17 Dec 2026</title></rect>
+<rect x="878" y="126" width="13" height="13" rx="3" fill="#033A16"><title>12 contributions on 17 Dec 2026</title></rect>
 <text x="12" y="88" fill="#EEF2FF" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11">Mon</text>
 <text x="12" y="120" fill="#EEF2FF" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11">Wed</text>
 <text x="12" y="152" fill="#EEF2FF" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11">Fri</text>
@@ -393,4 +393,9 @@
 <rect x="828" y="190" width="13" height="13" rx="3" fill="#2EA043"/>
 <rect x="844" y="190" width="13" height="13" rx="3" fill="#56D364"/>
 <text x="864" y="200" fill="#94A3B8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11">More</text>
+<rect x="916" y="44" width="100" height="28" rx="6" fill="#1F6FEB"/>
+<text x="928" y="62" fill="#FFFFFF" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="600">2026</text>
+<text x="1004" y="62" text-anchor="end" fill="#FFFFFF" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11">2,516</text>
+<text x="928" y="96" fill="#EEF2FF" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="400">2025</text>
+<text x="1004" y="96" text-anchor="end" fill="#94A3B8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11">1</text>
 </svg>

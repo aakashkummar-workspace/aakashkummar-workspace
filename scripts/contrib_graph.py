@@ -18,7 +18,23 @@ req = urllib.request.Request(
     data=json.dumps({"query": QUERY, "variables": {"l": LOGIN}}).encode(),
     headers={"Authorization": "bearer " + os.environ["GITHUB_TOKEN"], "Content-Type": "application/json"},
 )
+
+
+def gql(query, variables):
+    r = urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=json.dumps({"query": query, "variables": variables}).encode(),
+        headers={"Authorization": "bearer " + os.environ["GITHUB_TOKEN"], "Content-Type": "application/json"},
+    )
+    return json.load(urllib.request.urlopen(r))["data"]["user"]["contributionsCollection"]
+
+
 cal = json.load(urllib.request.urlopen(req))["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+years = gql("query($l:String!){user(login:$l){contributionsCollection{contributionYears}}}", {"l": LOGIN})["contributionYears"]
+YEAR_Q = """query($l:String!,$f:DateTime!,$t:DateTime!){user(login:$l){contributionsCollection(from:$f,to:$t){
+  contributionCalendar{totalContributions}}}}"""
+year_totals = [(y, gql(YEAR_Q, {"l": LOGIN, "f": f"{y}-01-01T00:00:00Z", "t": f"{y}-12-31T23:59:59Z"})
+                ["contributionCalendar"]["totalContributions"]) for y in sorted(years, reverse=True)[:6]]
 
 LEVEL = {"NONE": "#151B23", "FIRST_QUARTILE": "#033A16", "SECOND_QUARTILE": "#196C2E",
          "THIRD_QUARTILE": "#2EA043", "FOURTH_QUARTILE": "#56D364"}
@@ -29,7 +45,9 @@ CELL, GAP = 13, 3
 STEP = CELL + GAP
 weeks = cal["weeks"]
 LEFT, TOP = 46, 62
-W = LEFT + len(weeks) * STEP + 22
+GRID_R = LEFT + len(weeks) * STEP
+YEAR_W = 118
+W = GRID_R + 22 + YEAR_W
 H = TOP + 7 * STEP + 40
 
 o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
@@ -55,12 +73,22 @@ for i, w in enumerate(weeks):
 for row, label in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
     o.append(f'<text x="12" y="{TOP + row*STEP + 10}" fill="{TEXT}" font-family="{FONT}" font-size="11">{label}</text>')
 
-lx = W - 22 - 5 * STEP - 34
+lx = GRID_R - 5 * STEP - 34
 ly = TOP + 7 * STEP + 16
 o.append(f'<text x="{lx-34}" y="{ly+10}" fill="{MUTED}" font-family="{FONT}" font-size="11">Less</text>')
 for k, c in enumerate(LEVEL.values()):
     o.append(f'<rect x="{lx + k*STEP}" y="{ly}" width="{CELL}" height="{CELL}" rx="3" fill="{c}"/>')
 o.append(f'<text x="{lx + 5*STEP + 4}" y="{ly+10}" fill="{MUTED}" font-family="{FONT}" font-size="11">More</text>')
+yx = GRID_R + 22
+for k, (y, n) in enumerate(year_totals):
+    yy = TOP - 18 + k * 34
+    cur = k == 0
+    if cur:
+        o.append(f'<rect x="{yx}" y="{yy}" width="{YEAR_W - 18}" height="28" rx="6" fill="#1F6FEB"/>')
+    o.append(f'<text x="{yx + 12}" y="{yy + 18}" fill="{"#FFFFFF" if cur else TEXT}" font-family="{FONT}" '
+             f'font-size="12" font-weight="{600 if cur else 400}">{y}</text>')
+    o.append(f'<text x="{yx + YEAR_W - 30}" y="{yy + 18}" text-anchor="end" fill="{"#FFFFFF" if cur else MUTED}" '
+             f'font-family="{FONT}" font-size="11">{n:,}</text>')
 o.append("</svg>")
 
 os.makedirs(os.path.dirname(OUT) or ".", exist_ok=True)
