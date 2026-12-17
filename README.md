@@ -44,21 +44,6 @@ I like shipping all the way to production, from the database design to the serve
 ### What I build
 `RAG systems` · `AI chatbots` · `Custom SaaS` · `n8n workflows` · `Business CRMs` · `Accounting sync (Tally)` · `WhatsApp automation` · `3D websites`
 
-## 📂 Featured Projects
-
-<table>
-<tr>
-<td width="50%"><a href="https://github.com/aakashkummar-workspace/NCERT_MAIN"><img src="./assets/project-1.svg" width="100%" alt="Sahayak AI Assessment" /></a></td>
-<td width="50%"><a href="https://github.com/aakashkummar-workspace/evokz"><img src="./assets/project-2.svg" width="100%" alt="Poster Scheduler" /></a></td>
-</tr>
-<tr>
-<td width="50%"><a href="https://github.com/aakashkummar-workspace/KnowMind_3D"><img src="./assets/project-3.svg" width="100%" alt="KnowMind Universe 3D" /></a></td>
-<td width="50%"><a href="https://github.com/aakashkummar-workspace/SirahDigital_3D_WebSite"><img src="./assets/project-4.svg" width="100%" alt="3D Agency Website" /></a></td>
-</tr>
-</table>
-
-
-
 ## 📊 GitHub Activity
 
 <div align="center">
