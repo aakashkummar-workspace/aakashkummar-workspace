@@ -1,8 +1,7 @@
 """Draw the GitHub contribution graph as SVGs (GitHub's own dark-mode greens).
 
-Writes two files: <out.svg> for desktop and tablet (the full year with the year
-list on the right) and <out>-m.svg for phones (recent months, bigger cells,
-year totals underneath).
+Writes two files: <out.svg> for desktop and tablet (the full year) and
+<out>-m.svg for phones (recent months, bigger cells).
 
 Usage: GITHUB_TOKEN=... python scripts/contrib_graph.py <login> <out.svg>
 Standard library only.
@@ -28,12 +27,6 @@ def gql(query, variables):
 cal = gql("""query($l:String!){user(login:$l){contributionsCollection{contributionCalendar{
   totalContributions weeks{contributionDays{date contributionCount contributionLevel}}}}}}""",
           {"l": LOGIN})["contributionCalendar"]
-years = gql("query($l:String!){user(login:$l){contributionsCollection{contributionYears}}}", {"l": LOGIN})["contributionYears"]
-YEAR_Q = """query($l:String!,$f:DateTime!,$t:DateTime!){user(login:$l){contributionsCollection(from:$f,to:$t){
-  contributionCalendar{totalContributions}}}}"""
-year_totals = [(y, gql(YEAR_Q, {"l": LOGIN, "f": f"{y}-01-01T00:00:00Z", "t": f"{y}-12-31T23:59:59Z"})
-                ["contributionCalendar"]["totalContributions"]) for y in sorted(years, reverse=True)[:6]]
-
 LEVEL = {"NONE": "#151B23", "FIRST_QUARTILE": "#033A16", "SECOND_QUARTILE": "#196C2E",
          "THIRD_QUARTILE": "#2EA043", "FOURTH_QUARTILE": "#56D364"}
 BG, BORDER, TEXT, MUTED, BLUE = "#0B1120", "#3D444D", "#EEF2FF", "#94A3B8", "#1F6FEB"
@@ -79,22 +72,12 @@ def frame(w, h, title, size):
 
 def desktop():
     weeks = cal["weeks"]
-    cell, gap, left, top, year_w = 13, 3, 46, 62, 118
-    w = left + len(weeks) * (cell + gap) + 22 + year_w
+    cell, gap, left, top = 13, 3, 46, 62
+    w = left + len(weeks) * (cell + gap) + 22
     h = top + 7 * (cell + gap) + 40
     o = frame(w, h, f'{cal["totalContributions"]:,} contributions in the last year', 16)
     right = grid(o, weeks, left, top, cell, gap, 11)
     legend(o, right, top + 7 * (cell + gap) + 16, cell, gap, 11)
-    yx = right + 22
-    for k, (y, n) in enumerate(year_totals):
-        yy = top - 18 + k * 34
-        cur = k == 0
-        if cur:
-            o.append(f'<rect x="{yx}" y="{yy}" width="{year_w - 18}" height="28" rx="6" fill="{BLUE}"/>')
-        o.append(f'<text x="{yx + 12}" y="{yy + 18}" fill="{"#FFFFFF" if cur else TEXT}" font-family="{FONT}" '
-                 f'font-size="12" font-weight="{600 if cur else 400}">{y}</text>')
-        o.append(f'<text x="{yx + year_w - 30}" y="{yy + 18}" text-anchor="end" fill="{"#FFFFFF" if cur else MUTED}" '
-                 f'font-family="{FONT}" font-size="11">{n:,}</text>')
     o.append("</svg>")
     return "\n".join(o)
 
@@ -105,22 +88,11 @@ def phone():
     step = cell + gap
     w = left + len(weeks) * step + 18
     grid_bottom = top + 7 * step
-    chip_y = grid_bottom + 46
-    h = chip_y + 34 + 18
+    h = grid_bottom + 44
     o = frame(w, h, f'{cal["totalContributions"]:,} contributions', 20)
     o.append(f'<text x="20" y="54" fill="{MUTED}" font-family="{FONT}" font-size="13">in the last year · recent months shown</text>')
     right = grid(o, weeks, left, top, cell, gap, 13, month_labels_at_end=False)
     legend(o, right, grid_bottom + 12, 12, 3, 12)
-    x = 20
-    for k, (y, n) in enumerate(year_totals):
-        label = f"{y}  ·  {n:,}"
-        cw = len(label) * 7.6 + 26
-        cur = k == 0
-        o.append(f'<rect x="{x}" y="{chip_y}" width="{cw:.0f}" height="30" rx="15" fill="{BLUE if cur else "#151B23"}" '
-                 f'stroke="{BLUE if cur else BORDER}"/>')
-        o.append(f'<text x="{x + cw/2:.0f}" y="{chip_y + 20}" text-anchor="middle" fill="{"#FFFFFF" if cur else TEXT}" '
-                 f'font-family="{FONT}" font-size="13" font-weight="{600 if cur else 400}">{label}</text>')
-        x += cw + 8
     o.append("</svg>")
     return "\n".join(o)
 
