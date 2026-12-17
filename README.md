@@ -43,12 +43,3 @@ I like shipping all the way to production, from the database design to the serve
 
 ### What I build
 `RAG systems` · `AI chatbots` · `Custom SaaS` · `n8n workflows` · `Business CRMs` · `Accounting sync (Tally)` · `WhatsApp automation` · `3D websites`
-
-## 📊 GitHub Activity
-
-<div align="center">
-<img src="https://github-readme-stats.vercel.app/api?username=aakashkummar-workspace&show_icons=true&count_private=true&bg_color=0B1120&title_color=38BDF8&icon_color=818CF8&text_color=EEF2FF&hide_border=true" height="165" />
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=aakashkummar-workspace&layout=compact&bg_color=0B1120&title_color=38BDF8&icon_color=818CF8&text_color=EEF2FF&hide_border=true" height="165" />
-<br/>
-<img src="https://streak-stats.demolab.com?user=aakashkummar-workspace&background=0B1120&ring=38BDF8&fire=F472B6&currStreakLabel=38BDF8&sideLabels=EEF2FF&dates=94A3B8&currStreakNum=EEF2FF&sideNums=EEF2FF&stroke=818CF8&hide_border=true" />
-</div>
